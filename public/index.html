@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PocketLoop — Mini Music Loop Maker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <h1>PocketLoop</h1>
+      <div class="controls">
+        <label>BPM <input id="bpm" type="number" min="50" max="240" value="120"></label>
+        <label>Sintetizador
+          <select id="synthType">
+            <option value="sine">Sine</option>
+            <option value="square">Square</option>
+            <option value="sawtooth">Sawtooth</option>
+            <option value="triangle">Triangle</option>
+          </select>
+        </label>
+        <button id="playBtn">▶️ Play</button>
+        <button id="stopBtn" disabled>⏹ Stop</button>
+      </div>
+    </header>
+
+    <section class="grid-wrap">
+      <aside class="left-panel">
+        <div class="row-labels" id="rowLabels"></div>
+        <div class="instructions">
+          <strong>Como usar</strong>
+          <ol>
+            <li>Clique nas células para ligar/desligar a batida.</li>
+            <li>Ajuste o BPM e o timbre.</li>
+            <li>Salve sessões e recarregue quando quiser.</li>
+          </ol>
+        </div>
+
+        <div class="save-box">
+          <input id="sessionName" placeholder="Nome da sessão (ex: minha-batida)" />
+          <button id="saveBtn">💾 Salvar sessão</button>
+          <div class="sessions-list">
+            <h3>Salvos</h3>
+            <ul id="sessions"></ul>
+          </div>
+        </div>
+      </aside>
+
+      <section class="grid-area">
+        <div id="padGrid" class="pad-grid" aria-label="Grid de pads"></div>
+        <div class="footer-controls">
+          <label>Master Volume <input id="masterVol" type="range" min="0" max="1" step="0.01" value="0.8"></label>
+          <label>Tempo (passo) <input id="steps" type="number" min="4" max="32" value="8"></label>
+        </div>
+      </section>
+    </section>
+    <footer class="footer">
+      <small>PocketLoop • App local • Salva em data/sessions.json</small>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
